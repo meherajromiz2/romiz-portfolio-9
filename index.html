@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Table of Contents</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #aaa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    padding: 20px;
+  }
+
+  /* 16:9 landscape page */
+  .page {
+    background: #f4f4f0;
+    width: min(96vw, 1200px);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 5% 6% 5% 6%;
+  }
+
+  /* holographic pastel glow blob — top right */
+  .page::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 80%;
+    background: radial-gradient(ellipse at 60% 40%,
+      rgba(200,240,160,0.35) 0%,
+      rgba(180,220,255,0.25) 30%,
+      rgba(255,200,240,0.18) 55%,
+      transparent 75%
+    );
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(18px);
+  }
+
+  /* horizontal grain lines */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0, transparent 20px,
+      rgba(160,200,120,0.07) 20px, rgba(160,200,120,0.07) 21px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── TOP: Heading ── */
+  .heading-wrap {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    margin-bottom: 3%;
+    margin-top: 8%;
+  }
+
+  .heading-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.2rem, 3.2vw, 2.6rem);
+    color: #7dc242;
+    display: block;
+    line-height: 1;
+    margin-bottom: -4px;
+  }
+
+  .heading-bold {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 5.2rem);
+    color: #0f0f0f;
+    letter-spacing: -4px;
+    display: block;
+    line-height: 0.88;
+  }
+
+  /* ── BOTTOM: Grid ── */
+  .grid-wrap {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1.8px dashed #999;
+    width: 100%;
+  }
+
+  .item {
+    padding: 5% 6% 4%;
+    position: relative;
+    border-right: 1.8px dashed #999;
+    border-bottom: 1.8px dashed #999;
+  }
+
+  .item:nth-child(3),
+  .item:nth-child(6) { border-right: none; }
+  .item:nth-child(4),
+  .item:nth-child(5),
+  .item:nth-child(6) { border-bottom: none; }
+
+  /* black corner squares */
+  .sq {
+    position: absolute;
+    width: 9px; height: 9px;
+    background: #111;
+    z-index: 3;
+  }
+  .tl  { top:-4px;             left:-4px; }
+  .tc  { top:-4px;             left:calc(33.33% - 4px); }
+  .tc2 { top:-4px;             left:calc(66.66% - 4px); }
+  .tr  { top:-4px;             right:-4px; }
+  .ml  { top:calc(50% - 4px);  left:-4px; }
+  .mc  { top:calc(50% - 4px);  left:calc(33.33% - 4px); }
+  .mc2 { top:calc(50% - 4px);  left:calc(66.66% - 4px); }
+  .mr  { top:calc(50% - 4px);  right:-4px; }
+  .bl  { bottom:-4px;          left:-4px; }
+  .bc  { bottom:-4px;          left:calc(33.33% - 4px); }
+  .bc2 { bottom:-4px;          left:calc(66.66% - 4px); }
+  .br  { bottom:-4px;          right:-4px; }
+
+  .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4.5vw, 4rem);
+    color: rgba(0,0,0,0.06);
+    display: block;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: -10px;
+  }
+
+  .label-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .label-bold {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.85rem, 2vw, 1.4rem);
+    color: #111;
+    line-height: 1.15;
+  }
+
+  .label-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1rem, 2.4vw, 1.7rem);
+    color: #7dc242;
+    line-height: 1;
+    padding-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP: Heading -->
+  <div class="heading-wrap">
+    <span class="heading-script">Table Of</span>
+    <span class="heading-bold">Contents</span>
+  </div>
+
+  <!-- BOTTOM: Full-width Grid -->
+  <div class="grid-wrap">
+    <div style="position:relative; width:100%;">
+
+      <div class="sq tl"></div><div class="sq tc"></div><div class="sq tc2"></div><div class="sq tr"></div>
+      <div class="sq ml"></div><div class="sq mc"></div><div class="sq mc2"></div><div class="sq mr"></div>
+      <div class="sq bl"></div><div class="sq bc"></div><div class="sq bc2"></div><div class="sq br"></div>
+
+      <div class="grid">
+
+        <div class="item">
+          <span class="num">01</span>
+          <div class="label-row">
+            <span class="label-bold">Logo</span>
+            <span class="label-script">Folio</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <span class="num">02</span>
+          <div class="label-row">
+            <span class="label-bold">Social Media</span>
+            <span class="label-script">Post</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <span class="num">03</span>
+          <div class="label-row">
+            <span class="label-bold">Photo</span>
+            <span class="label-script">Manipulation</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <span class="num">04</span>
+          <div class="label-row">
+            <span class="label-bold">Packaging</span>
+            <span class="label-script">Design</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <span class="num">05</span>
+          <div class="label-row">
+            <span class="label-bold">Print Media</span>
+            <span class="label-script">Design</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <span class="num">06</span>
+          <div class="label-row">
+            <span class="label-bold">Illustration</span>
+            <span class="label-script">& Vector Art</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
